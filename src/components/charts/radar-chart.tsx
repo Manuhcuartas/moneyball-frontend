@@ -1,0 +1,74 @@
+"use client";
+
+import {
+    Radar,
+    RadarChart,
+    PolarGrid,
+    PolarAngleAxis,
+    PolarRadiusAxis,
+    ResponsiveContainer,
+    Tooltip,
+} from "recharts";
+import type { PlayerStats } from "@/lib/types";
+
+interface RadarPlayerChartProps {
+    player: PlayerStats;
+    size?: number;
+}
+
+const RADAR_CATEGORIES = [
+    { key: "P_USG" as const, label: "Uso Ofensivo" },
+    { key: "P_EFF" as const, label: "Eficiencia" },
+    { key: "P_AST" as const, label: "Creación" },
+    { key: "P_REB" as const, label: "Rebote" },
+    { key: "P_DEF" as const, label: "Defensa" },
+];
+
+export function RadarPlayerChart({ player }: RadarPlayerChartProps) {
+    const data = RADAR_CATEGORIES.map((cat) => ({
+        category: cat.label,
+        value: Math.round((player[cat.key] ?? 0) * 100),
+        fullMark: 100,
+    }));
+
+    return (
+        <ResponsiveContainer width="100%" height={300}>
+            <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data}>
+                <PolarGrid
+                    gridType="polygon"
+                    stroke="hsl(var(--border))"
+                    strokeOpacity={0.3}
+                />
+                <PolarAngleAxis
+                    dataKey="category"
+                    tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+                />
+                <PolarRadiusAxis
+                    angle={90}
+                    domain={[0, 100]}
+                    tick={false}
+                    axisLine={false}
+                />
+                <Radar
+                    name={player.Jugador}
+                    dataKey="value"
+                    stroke="hsl(142, 76%, 36%)"
+                    fill="hsl(142, 76%, 36%)"
+                    fillOpacity={0.25}
+                    strokeWidth={2}
+                />
+                <Tooltip
+                    contentStyle={{
+                        backgroundColor: "hsl(var(--popover))",
+                        border: "1px solid hsl(var(--border))",
+                        borderRadius: "8px",
+                        color: "hsl(var(--popover-foreground))",
+                        fontSize: "12px",
+                    }}
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    formatter={(value: any) => [`${value ?? 0}°`, "Percentil"]}
+                />
+            </RadarChart>
+        </ResponsiveContainer>
+    );
+}
