@@ -141,7 +141,7 @@ export default function PlayerProfilePage() {
                     </CardContent>
                 </Card>
 
-                {/* Shot Chart */}
+                {/* Shot Chart
                 <Card className="border-border/50">
                     <CardContent className="flex flex-col items-center p-4 sm:p-6">
                         <h2 className="mb-2 self-start text-lg font-semibold">🏀 Mapa de Tiros</h2>
@@ -158,7 +158,7 @@ export default function PlayerProfilePage() {
                             </div>
                         )}
                     </CardContent>
-                </Card>
+                </Card> */}
             </motion.div>
         </div>
     );

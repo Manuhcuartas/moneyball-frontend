@@ -61,3 +61,48 @@ export async function getLeaderboards(options: {
         min_minutes: options.minMinutes ?? 10,
     });
 }
+
+export interface Game {
+    id: string;
+    jornada: string;
+    fecha: string;
+    estado: string;
+    home_team: string;
+    visitor_team: string;
+    puntos_local: number;
+    puntos_visitante: number;
+}
+
+export interface PlayerBoxScore {
+    player_id: number;
+    player_name: string;
+    dorsal: string;
+    minutos: string;
+    puntos: number;
+    valoracion: number;
+    mas_menos: number;
+    rebotes: number;
+    asistencias: number;
+    es_titular: boolean;
+}
+
+export interface GameFlowPoint {
+    minute: string;
+    diff: number;
+    puntos_local: number;
+    puntos_visitante: number;
+}
+
+export interface GameDetail extends Game {
+    home_boxscore: PlayerBoxScore[];
+    visitor_boxscore: PlayerBoxScore[];
+    game_flow: GameFlowPoint[];
+}
+
+export async function getGames(jornada?: string): Promise<Game[]> {
+    return fetchApi<Game[]>("/games", { jornada });
+}
+
+export async function getGameDetail(id: string): Promise<GameDetail> {
+    return fetchApi<GameDetail>(`/games/${id}`);
+}
