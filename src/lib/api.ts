@@ -1,6 +1,16 @@
-import type { SeasonResponse, PlayerProfile, TeamSummary, TeamRosterResponse, LeaderboardResponse } from "./types";
+import type {
+    SeasonResponse,
+    PlayerProfile,
+    TeamSummary,
+    TeamRosterResponse,
+    LeaderboardResponse,
+    Game,
+    GameDetail,
+    StandingsResponse,
+} from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+const API_KEY = process.env.NEXT_PUBLIC_API_KEY || "";
 
 async function fetchApi<T>(path: string, params?: Record<string, string | number | null | undefined>): Promise<T> {
     const url = new URL(`${API_BASE}${path}`);
@@ -13,7 +23,12 @@ async function fetchApi<T>(path: string, params?: Record<string, string | number
         });
     }
 
-    const res = await fetch(url.toString());
+    const headers: Record<string, string> = {};
+    if (API_KEY) {
+        headers["X-API-Key"] = API_KEY;
+    }
+
+    const res = await fetch(url.toString(), { headers });
 
     if (!res.ok) {
         throw new Error(`API Error: ${res.status} ${res.statusText}`);
@@ -62,47 +77,14 @@ export async function getLeaderboards(options: {
     });
 }
 
-export interface Game {
-    id: string;
-    jornada: string;
-    fecha: string;
-    estado: string;
-    home_team: string;
-    visitor_team: string;
-    puntos_local: number;
-    puntos_visitante: number;
-}
-
-export interface PlayerBoxScore {
-    player_id: number;
-    player_name: string;
-    dorsal: string;
-    minutos: string;
-    puntos: number;
-    valoracion: number;
-    mas_menos: number;
-    rebotes: number;
-    asistencias: number;
-    es_titular: boolean;
-}
-
-export interface GameFlowPoint {
-    minute: string;
-    diff: number;
-    puntos_local: number;
-    puntos_visitante: number;
-}
-
-export interface GameDetail extends Game {
-    home_boxscore: PlayerBoxScore[];
-    visitor_boxscore: PlayerBoxScore[];
-    game_flow: GameFlowPoint[];
-}
-
 export async function getGames(jornada?: string): Promise<Game[]> {
     return fetchApi<Game[]>("/games", { jornada });
 }
 
 export async function getGameDetail(id: string): Promise<GameDetail> {
     return fetchApi<GameDetail>(`/games/${id}`);
+}
+
+export async function getStandings(season?: string): Promise<StandingsResponse> {
+    return fetchApi<StandingsResponse>("/standings", { season });
 }

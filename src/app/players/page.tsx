@@ -112,11 +112,7 @@ function PlayersListContent() {
                                         </div>
                                     </div>
 
-                                    <div className="mt-2">
-                                        <Badge variant="outline" className="text-xs font-normal">
-                                            {player.Rol_Tactical}
-                                        </Badge>
-                                    </div>
+
                                 </CardContent>
                             </Card>
                         </Link>

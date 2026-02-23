@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { getPlayerProfile } from "@/lib/api";
 import { RadarPlayerChart } from "@/components/charts/radar-chart";
-import { ShotChart } from "@/components/charts/shot-chart";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -123,7 +122,7 @@ export default function PlayerProfilePage() {
 
             <Separator className="my-6" />
 
-            {/* Radar + Shot Chart */}
+            {/* Radar Chart Only */}
             <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -140,25 +139,6 @@ export default function PlayerProfilePage() {
                         <RadarPlayerChart player={p} />
                     </CardContent>
                 </Card>
-
-                {/* Shot Chart
-                <Card className="border-border/50">
-                    <CardContent className="flex flex-col items-center p-4 sm:p-6">
-                        <h2 className="mb-2 self-start text-lg font-semibold">🏀 Mapa de Tiros</h2>
-                        <p className="mb-3 self-start text-xs text-muted-foreground">
-                            {shots.length > 0
-                                ? `${shots.length} tiros registrados`
-                                : "Sin datos de tiros disponibles"}
-                        </p>
-                        {shots.length > 0 ? (
-                            <ShotChart shots={shots} />
-                        ) : (
-                            <div className="flex h-[300px] items-center justify-center text-sm text-muted-foreground">
-                                Sin tiros registrados para este jugador
-                            </div>
-                        )}
-                    </CardContent>
-                </Card> */}
             </motion.div>
         </div>
     );

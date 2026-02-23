@@ -10,7 +10,7 @@ const NAV_ITEMS = [
     { href: "/", label: "Liga", icon: "🏆" },
     { href: "/games", label: "Partidos", icon: "📅" },
     { href: "/players", label: "Jugadores", icon: "👤" },
-
+    { href: "/standings", label: "Clasificación", icon: "📈" },
     { href: "/teams", label: "Equipos", icon: "🏀" },
     { href: "/leaderboards", label: "Líderes", icon: "📊" },
     { href: "/compare", label: "Comparar", icon: "⚔️" },

@@ -8,7 +8,7 @@ import { getTeams, getTeamRoster } from "@/lib/api";
 import type { TeamSummary, PlayerStats } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatStat, displayPct } from "@/lib/utils";
+import { formatStat, displayPct, getLogoUrl } from "@/lib/utils";
 
 export default function TeamsPage() {
     const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
@@ -65,7 +65,23 @@ export default function TeamsPage() {
                                 }
                             >
                                 <CardContent className="p-4 text-center">
-                                    <p className="font-semibold text-sm leading-tight mb-1">
+                                    <div className="flex justify-center mb-2">
+                                        {getLogoUrl(team.logo_url) ? (
+                                            <img
+                                                src={getLogoUrl(team.logo_url)}
+                                                alt={team.name}
+                                                className="h-12 w-12 object-contain"
+                                                onError={(e) => {
+                                                    e.currentTarget.style.display = 'none';
+                                                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                                                }}
+                                            />
+                                        ) : null}
+                                        <div className={`h-12 w-12 bg-muted rounded-full flex items-center justify-center text-xs font-bold text-muted-foreground/50 ${getLogoUrl(team.logo_url) ? 'hidden' : ''}`}>
+                                            {team.name.substring(0, 2)}
+                                        </div>
+                                    </div>
+                                    <p className="font-semibold text-sm leading-tight mb-1 line-clamp-2" title={team.name}>
                                         {team.name}
                                     </p>
                                     <Badge variant="secondary" className="text-xs">
@@ -88,7 +104,21 @@ export default function TeamsPage() {
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.3 }}
                     >
-                        <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center gap-4 mb-6">
+                            {getLogoUrl(teams?.find(t => t.name === selectedTeam)?.logo_url) ? (
+                                <img
+                                    src={getLogoUrl(teams!.find(t => t.name === selectedTeam)!.logo_url)}
+                                    alt={selectedTeam}
+                                    className="h-16 w-16 object-contain"
+                                    onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                        e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                                    }}
+                                />
+                            ) : null}
+                            <div className={`h-16 w-16 bg-muted rounded-full flex items-center justify-center text-xl font-bold text-muted-foreground/50 ${getLogoUrl(teams?.find(t => t.name === selectedTeam)?.logo_url) ? 'hidden' : ''}`}>
+                                {selectedTeam.substring(0, 2)}
+                            </div>
                             <div>
                                 <h2 className="text-2xl font-bold">{selectedTeam}</h2>
                                 <p className="text-sm text-muted-foreground">

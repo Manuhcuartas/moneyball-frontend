@@ -5,12 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Format a decimal (0-1) as a percentage string
-export function formatPct(value: number, decimals = 1): string {
-  return `${(value * 100).toFixed(decimals)}%`;
-}
-
-// Format a value that is ALREADY a percentage (e.g. TS%, USG%, eFG% from backend)
+// Format a value that is already a percentage (e.g. TS%, USG%, eFG% from backend)
 export function displayPct(value: number, decimals = 1): string {
   return `${value.toFixed(decimals)}%`;
 }
@@ -20,9 +15,8 @@ export function formatStat(value: number, decimals = 1): string {
   return value.toFixed(decimals);
 }
 
-// Get a color based on percentile (0-1 range) — green gradient
+// Get a color based on percentile (0–1 range)
 export function percentileColor(value: number): string {
-  // value is 0-1
   const pct = value * 100;
   if (pct >= 90) return "hsl(142, 76%, 36%)";  // elite green
   if (pct >= 75) return "hsl(142, 60%, 45%)";  // good green
@@ -31,25 +25,8 @@ export function percentileColor(value: number): string {
   return "hsl(0, 84%, 60%)";                    // poor red
 }
 
-// Spanish tactical role display names
-export const ROLE_LABELS: Record<string, string> = {
-  "Anotador Dominante": "Anotador Dominante",
-  "Ala-Pívot Interior": "Ala-Pívot Interior",
-  "Base Director": "Base Director",
-  "Tirador Exterior": "Tirador Exterior",
-  "Pívot Interior": "Pívot Interior",
-  "Alero Completo": "Alero Completo",
-  "Rol Complementario": "Rol Complementario",
-};
-
-// Position short labels
-export const POSITION_LABELS: Record<string, string> = {
-  "Base": "Base",
-  "Escolta": "Escolta",
-  "Alero": "Alero",
-  "Ala-Pívot": "Ala-Pívot",
-  "Pívot": "Pívot",
-};
-
-// Team colors for scatter plot (will be extended as teams are discovered)
-export const TEAM_COLORS: Record<string, string> = {};
+// Build the federation image URL from a stored escudo hex identifier
+export function getLogoUrl(escudo: string | undefined | null): string | undefined {
+  if (!escudo) return undefined;
+  return `https://appaficionfbpa.gesdeportiva.es/imagenes.ashx?tipo=escudo&id=${escudo}`;
+}
