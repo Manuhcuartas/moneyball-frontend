@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/components/providers";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -18,7 +18,13 @@ const NAV_ITEMS = [
 
 export function Navbar() {
     const pathname = usePathname();
+    const router = useRouter();
     const { theme, toggleTheme } = useTheme();
+
+    const handleLogout = async () => {
+        await fetch("/api/auth/logout", { method: "POST" });
+        router.push("/login");
+    };
 
     return (
         <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
@@ -68,14 +74,24 @@ export function Navbar() {
                     })}
                 </nav>
 
-                {/* Theme toggle */}
-                <button
-                    onClick={toggleTheme}
-                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:text-foreground hover:bg-accent"
-                    aria-label="Cambiar tema"
-                >
-                    {theme === "dark" ? "☀️" : "🌙"}
-                </button>
+                {/* Actions */}
+                <div className="flex items-center gap-1">
+                    <button
+                        onClick={toggleTheme}
+                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:text-foreground hover:bg-accent"
+                        aria-label="Cambiar tema"
+                    >
+                        {theme === "dark" ? "☀️" : "🌙"}
+                    </button>
+                    <button
+                        onClick={handleLogout}
+                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:text-red-500 hover:bg-accent"
+                        aria-label="Cerrar sesión"
+                        title="Cerrar sesión"
+                    >
+                        🚪
+                    </button>
+                </div>
             </div>
         </header>
     );
