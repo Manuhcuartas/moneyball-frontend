@@ -104,6 +104,7 @@ export interface Game {
 export interface PlayerBoxScore {
   player_id: number;
   player_name: string;
+  photo_url?: string;
   dorsal: string;
   minutos: string;
   puntos: number;

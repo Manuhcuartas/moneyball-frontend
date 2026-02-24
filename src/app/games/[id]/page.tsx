@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Link from "next/link";
+import Image from "next/image";
 import { format, parse } from "date-fns";
 import { es } from "date-fns/locale";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
@@ -147,6 +148,17 @@ export default function GameDetailPage({ params }: { params: Promise<{ id: strin
                                         <TableRow key={p.player_id}>
                                             <TableCell className="font-medium">
                                                 <div className="flex items-center gap-2">
+                                                    {p.photo_url ? (
+                                                        <img
+                                                            src={p.photo_url}
+                                                            alt={p.player_name}
+                                                            className="w-7 h-7 rounded-full object-cover border border-border/50 flex-shrink-0"
+                                                        />
+                                                    ) : (
+                                                        <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground flex-shrink-0">
+                                                            {p.player_name.charAt(0)}
+                                                        </div>
+                                                    )}
                                                     <span className="text-xs text-muted-foreground w-4">{p.dorsal}</span>
                                                     <span>{p.player_name}</span>
                                                     {p.es_titular && <span className="text-[10px] bg-blue-100 text-blue-800 px-1 rounded">TIT</span>}
@@ -187,6 +199,17 @@ export default function GameDetailPage({ params }: { params: Promise<{ id: strin
                                         <TableRow key={p.player_id}>
                                             <TableCell className="font-medium">
                                                 <div className="flex items-center gap-2">
+                                                    {p.photo_url ? (
+                                                        <img
+                                                            src={p.photo_url}
+                                                            alt={p.player_name}
+                                                            className="w-7 h-7 rounded-full object-cover border border-border/50 flex-shrink-0"
+                                                        />
+                                                    ) : (
+                                                        <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground flex-shrink-0">
+                                                            {p.player_name.charAt(0)}
+                                                        </div>
+                                                    )}
                                                     <span className="text-xs text-muted-foreground w-4">{p.dorsal}</span>
                                                     <span>{p.player_name}</span>
                                                     {p.es_titular && <span className="text-[10px] bg-blue-100 text-blue-800 px-1 rounded">TIT</span>}
