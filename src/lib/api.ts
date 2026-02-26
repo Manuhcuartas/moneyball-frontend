@@ -7,6 +7,7 @@ import type {
     Game,
     GameDetail,
     StandingsResponse,
+    PlayerProfileDetail,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
@@ -53,6 +54,10 @@ export async function getSeasonStats(options: {
 
 export async function getPlayerProfile(name: string, team?: string): Promise<PlayerProfile> {
     return fetchApi<PlayerProfile>("/player/profile", { name, team });
+}
+
+export async function getPlayerDetail(playerId: number): Promise<PlayerProfileDetail> {
+    return fetchApi<PlayerProfileDetail>(`/players/${playerId}/profile`);
 }
 
 export async function getTeams(): Promise<TeamSummary[]> {

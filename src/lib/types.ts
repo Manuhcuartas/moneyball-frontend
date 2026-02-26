@@ -147,3 +147,99 @@ export interface StandingsResponse {
   season: string;
   standings: Standing[];
 }
+
+// Player profile
+export interface PlayerSeasonStats {
+  minutes_avg: number;
+  points_avg: number;
+  valoracion_avg: number;
+  mas_menos_avg: number;
+  rebounds_avg: number;
+  assists_avg: number;
+  steals_avg: number;
+  turnovers_avg: number;
+  blocks_avg: number;
+  fouls_drawn_avg: number;
+  fouls_committed_avg: number;
+
+  league_minutes_avg: number;
+  league_points_avg: number;
+  league_valoracion_avg: number;
+  league_mas_menos_avg: number;
+  league_rebounds_avg: number;
+  league_assists_avg: number;
+  league_steals_avg: number;
+  league_turnovers_avg: number;
+  league_blocks_avg: number;
+  league_fouls_drawn_avg: number;
+  league_fouls_committed_avg: number;
+
+  points_pctile: number;
+  rebounds_pctile: number;
+  assists_pctile: number;
+  steals_pctile: number;
+  blocks_pctile: number;
+  valoracion_pctile: number;
+  mas_menos_pctile: number;
+
+  ft_pct: number;
+  fg_pct: number;
+  two_pct: number;
+  three_pct: number;
+
+  league_ft_pct: number;
+  league_fg_pct: number;
+  league_two_pct: number;
+  league_three_pct: number;
+
+  ts_pct: number;
+  efg_pct: number;
+  usg_pct: number;
+
+  games_played: number;
+  total_points: number;
+  total_minutes: number;
+  total_valoracion: number;
+  total_rebounds: number;
+  total_assists: number;
+  total_steals: number;
+  total_turnovers: number;
+  total_blocks: number;
+}
+
+export interface PlayerGameLogEntry {
+  date: string;
+  opponent: string;
+  is_home: boolean;
+  game_id?: string;
+  minutes: string;
+  points: number;
+  valoracion: number;
+  mas_menos: number;
+  rebounds: number;
+  assists: number;
+  steals: number;
+  turnovers: number;
+  ft_made: number;
+  ft_attempted: number;
+  fg_made: number;
+  fg_attempted: number;
+  three_made: number;
+  three_attempted: number;
+
+  ts_pct: number;
+  efg_pct: number;
+  usg_pct: number;
+}
+
+export interface PlayerProfileDetail {
+  player_id: number;
+  player_name: string;
+  team_name: string;
+  photo_url?: string;
+  ppg?: number;
+  mpg?: number;
+  season_stats?: PlayerSeasonStats;
+  game_log: PlayerGameLogEntry[];
+}
+

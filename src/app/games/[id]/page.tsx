@@ -63,6 +63,16 @@ export default function GameDetailPage({ params }: { params: Promise<{ id: strin
                             <p className="mt-2 text-sm text-muted-foreground">
                                 {game.fecha ? format(parse(game.fecha, "dd/MM/yyyy", new Date()), "PPP", { locale: es }) : ""}
                             </p>
+                            {game.video_url && (
+                                <a
+                                    href={game.video_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-sm font-medium transition-colors"
+                                >
+                                    ▶ Ver Vídeo
+                                </a>
+                            )}
                         </div>
                     </CardContent>
                 </Card>
@@ -160,7 +170,7 @@ export default function GameDetailPage({ params }: { params: Promise<{ id: strin
                                                         </div>
                                                     )}
                                                     <span className="text-xs text-muted-foreground w-4">{p.dorsal}</span>
-                                                    <span>{p.player_name}</span>
+                                                    <Link href={`/players/${p.player_id}`} className="hover:text-primary hover:underline">{p.player_name}</Link>
                                                     {p.es_titular && <span className="text-[10px] bg-blue-100 text-blue-800 px-1 rounded">TIT</span>}
                                                 </div>
                                             </TableCell>
@@ -211,7 +221,7 @@ export default function GameDetailPage({ params }: { params: Promise<{ id: strin
                                                         </div>
                                                     )}
                                                     <span className="text-xs text-muted-foreground w-4">{p.dorsal}</span>
-                                                    <span>{p.player_name}</span>
+                                                    <Link href={`/players/${p.player_id}`} className="hover:text-primary hover:underline">{p.player_name}</Link>
                                                     {p.es_titular && <span className="text-[10px] bg-blue-100 text-blue-800 px-1 rounded">TIT</span>}
                                                 </div>
                                             </TableCell>
